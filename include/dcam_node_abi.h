@@ -318,7 +318,35 @@ typedef struct DcamHostApi {
                                              DcamNodeHandle source_node,
                                              uint64_t frame_id,
                                              int32_t release_fence_fd);
+    /*
+     * Returns the shared Vulkan context owned by the runtime.
+     * Nodes must check struct_size and the function pointer before use.
+     */
+    DcamStatus (*get_vulkan_context)(void* context,
+                                     struct DcamVulkanContext* out_vk);
+    /*
+     * Declares Vulkan device extensions requested by a node before the shared
+     * VkDevice is lazily created. Unsupported extensions are ignored.
+     */
+    DcamStatus (*request_vulkan_extensions)(void* context,
+                                            const char* const* extensions,
+                                            uint32_t count);
 } DcamHostApi;
+
+typedef struct DcamVulkanContext {
+    DCAM_STRUCT_HEADER;
+    void* instance;                  /* VkInstance */
+    void* physical_device;           /* VkPhysicalDevice */
+    void* device;                    /* VkDevice */
+    void* compute_queue;             /* VkQueue */
+    void* graphics_queue;            /* VkQueue (may equal compute_queue) */
+    uint32_t compute_queue_family;
+    uint32_t graphics_queue_family;
+    uint32_t api_version;            /* VK_API_VERSION_* */
+    void* get_instance_proc_addr;    /* PFN_vkGetInstanceProcAddr */
+    void* get_device_proc_addr;      /* PFN_vkGetDeviceProcAddr */
+    DcamStringView driver_name;      /* e.g. "system" or custom ICD path */
+} DcamVulkanContext;
 
 typedef struct DcamNodeApi {
     DCAM_STRUCT_HEADER;

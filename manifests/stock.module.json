@@ -27,6 +27,7 @@
     { "path": "nodes/stock.color_matrix.node.json", "sha256": "e2980538dc6bbf3e6cac27d8686bc05c8f529d224def71dc072b5762379b50ae" },
     { "path": "nodes/stock.crop_zoom.node.json", "sha256": "0ceb4050fe4b9f65e3906ae530aa7ce8482ce1fd84a41737c7505ea74a743ad0" },
     { "path": "nodes/stock.demosaic.node.json", "sha256": "1946e214032d27bc2ee474b3f9b914f0984a8af293a8a66b36d43d1746db2c85" },
+    { "path": "nodes/stock.postprocess.node.json", "sha256": "4c531765f271a2e2fd56d96eab7791bdca388a9a9a449c177e6ab31adae24c38" },
     { "path": "nodes/stock.dng.node.json", "sha256": "7cd3acda0624acff185e48441e1b87cdf56826c1340a456a56f727ea888dc389" },
     { "path": "nodes/stock.heic.node.json", "sha256": "2ae74cf3607dc75aa1af906d437dc757e76905b87ccf7a602d3f0ac3f36bf6f3" },
     { "path": "nodes/stock.init.node.json", "sha256": "5ed8ca3a6f9fd951346cd99fdcfb8057d0278360e332084be179ae027ea84715" },
