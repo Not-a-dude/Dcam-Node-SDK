@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "org.dcam.stock.ltm_develop",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "exposureEv": { "type": "number", "minimum": -4.0, "maximum": 4.0, "default": 0.0 },
+      "shadows": { "type": "number", "minimum": 0.0, "maximum": 1.5, "default": 0.25 },
+      "highlights": { "type": "number", "minimum": 0.0, "maximum": 1.5, "default": 0.45 },
+      "detail": { "type": "number", "minimum": 0.0, "maximum": 2.5, "default": 1.10 },
+      "saturation": { "type": "number", "minimum": 0.0, "maximum": 2.0, "default": 1.00 },
+      "filmScale": { "type": "number", "minimum": 0.1, "maximum": 3.0, "default": 0.60 },
+      "whitePoint": { "type": "number", "minimum": 1.0, "maximum": 4.0, "default": 1.60 },
+      "edgeSigma": { "type": "number", "minimum": 0.2, "maximum": 4.0, "default": 0.50 },
+      "maxLift": { "type": "number", "minimum": 0.0, "maximum": 4.0, "default": 1.00 },
+      "maxDrop": { "type": "number", "minimum": 0.0, "maximum": 4.0, "default": 1.50 },
+      "smoothRadius": { "type": "integer", "minimum": 0, "maximum": 4, "default": 1 },
+      "autoPivot": { "type": "boolean", "default": true },
+      "manualPivot": { "type": "number", "minimum": -8.0, "maximum": 0.0, "default": -2.2 }
+    },
+    "additionalProperties": false
+  },
+  "inputs": [
+    { "id": "in", "type": "frame", "formats": ["YUV_420_888", "RAW_SENSOR"] }
+  ],
+  "outputs": [
+    { "id": "out", "type": "frame", "formats": ["YUV_420_888", "RAW_SENSOR"] }
+  ]
+}

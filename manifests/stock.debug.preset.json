@@ -5,7 +5,13 @@
   "requirements": {
     "org.dcam.stock": "^1.0.0"
   },
-  "parameters": [],
+  "parameters": [
+    { "id": "shadows", "type": "number", "default": 0.25, "minimum": 0.0, "maximum": 1.5, "ui": ["Pro", "Dev"] },
+    { "id": "highlights", "type": "number", "default": 0.45, "minimum": 0.0, "maximum": 1.5, "ui": ["Pro", "Dev"] },
+    { "id": "detail", "type": "number", "default": 1.10, "minimum": 0.0, "maximum": 2.5, "ui": ["Pro", "Dev"] },
+    { "id": "saturation", "type": "number", "default": 1.00, "minimum": 0.0, "maximum": 2.0, "ui": ["Pro", "Dev"] },
+    { "id": "exposureEv", "type": "number", "default": 0.0, "minimum": -4.0, "maximum": 4.0, "ui": ["Pro", "Dev"] }
+  ],
   "nodes": [
     {
       "id": "input",
@@ -13,52 +19,17 @@
       "parameters": {}
     },
     {
-      "id": "shading",
-      "type": "org.dcam.stock.lens_shading",
-      "parameters": {}
+      "id": "ltm",
+      "type": "org.dcam.stock.ltm_develop",
+      "parameters": {
+        "shadows": 0.25,
+        "highlights": 0.45,
+        "detail": 1.10,
+        "saturation": 1.00
+      }
     },
     {
-      "id": "demosaic",
-      "type": "org.dcam.stock.demosaic",
-      "parameters": {}
-    },
-    {
-      "id": "save_demosaic",
-      "type": "org.dcam.stock.buffersaver",
-      "parameters": {}
-    },
-    {
-      "id": "crop_zoom",
-      "type": "org.dcam.stock.crop_zoom",
-      "parameters": {}
-    },
-    {
-      "id": "linearize",
-      "type": "org.dcam.stock.linearize",
-      "parameters": {}
-    },
-    {
-      "id": "wb",
-      "type": "org.dcam.stock.white_balance",
-      "parameters": {}
-    },
-    {
-      "id": "ccm",
-      "type": "org.dcam.stock.color_matrix",
-      "parameters": {}
-    },
-    {
-      "id": "save_ccm",
-      "type": "org.dcam.stock.buffersaver",
-      "parameters": {}
-    },
-    {
-      "id": "tonemap",
-      "type": "org.dcam.stock.tonemap",
-      "parameters": {}
-    },
-    {
-      "id": "save_tonemap",
+      "id": "save_ltm",
       "type": "org.dcam.stock.buffersaver",
       "parameters": {}
     },
@@ -86,54 +57,22 @@
   "edges": [
     {
       "from": "input.out",
-      "to": "shading.in"
+      "to": "ltm.in"
     },
     {
-      "from": "shading.out",
-      "to": "demosaic.in"
+      "from": "ltm.out",
+      "to": "save_ltm.in"
     },
     {
-      "from": "demosaic.out",
-      "to": "save_demosaic.in"
-    },
-    {
-      "from": "save_demosaic.out",
-      "to": "crop_zoom.in"
-    },
-    {
-      "from": "crop_zoom.out",
-      "to": "linearize.in"
-    },
-    {
-      "from": "linearize.out",
-      "to": "wb.in"
-    },
-    {
-      "from": "wb.out",
-      "to": "ccm.in"
-    },
-    {
-      "from": "ccm.out",
-      "to": "save_ccm.in"
-    },
-    {
-      "from": "save_ccm.out",
-      "to": "tonemap.in"
-    },
-    {
-      "from": "tonemap.out",
-      "to": "save_tonemap.in"
-    },
-    {
-      "from": "save_tonemap.out",
+      "from": "save_ltm.out",
       "to": "preview.in"
     },
     {
-      "from": "save_tonemap.out",
+      "from": "save_ltm.out",
       "to": "jpeg.in"
     },
     {
-      "from": "save_tonemap.out",
+      "from": "save_ltm.out",
       "to": "heic.in"
     },
     {

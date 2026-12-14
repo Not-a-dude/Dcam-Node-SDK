@@ -35,6 +35,7 @@
     { "path": "nodes/stock.jpeg.node.json", "sha256": "68b354e87684604547be62b7a47787035651b5a652412f579c6303e65b9a9741" },
     { "path": "nodes/stock.lens_shading.node.json", "sha256": "bbd1ab8c9852a1c0d9c2448bf0c40f92c4f0d4398c828329c6f957a261fd81a0" },
     { "path": "nodes/stock.linearize.node.json", "sha256": "a565dc7c519148901fc1ffb605842ca3b3ea42c62a5be168ec66300b8df6ee0d" },
+    { "path": "nodes/stock.ltm_develop.node.json", "sha256": "30a573a8d48e803cc278a116e24ff3188f295c127037bc552412f7230e2aacf8" },
     { "path": "nodes/stock.photo.node.json", "sha256": "d1618cd1286e821baab34237f59382169dad0d75f98a7a00ae0e785cccc438d6" },
     { "path": "nodes/stock.preview.node.json", "sha256": "db5472fb309fc3b177dbfa7083822089e57212eb8e28c80102f0e1275d966b9f" },
     { "path": "nodes/stock.tonemap.node.json", "sha256": "92cc8f4b6beb2543709cd754bafaa0497baca06220aef489af7ea871c9c43bab" },
