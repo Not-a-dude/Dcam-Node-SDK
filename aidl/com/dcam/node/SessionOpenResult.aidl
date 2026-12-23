@@ -17,5 +17,6 @@ parcelable SessionOpenResult {
     int previewHeight = 0;
     int aeFpsMin = 0;
     int aeFpsMax = 0;
+    boolean enableZsl = false;
     String sessionParametersJson = "{}";
 }
