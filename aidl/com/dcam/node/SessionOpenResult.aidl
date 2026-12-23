@@ -13,8 +13,10 @@ parcelable SessionOpenResult {
     int stillWidth = 0;
     int stillHeight = 0;
     long stillUsage = 0;
+    int previewFormat = 0;
     int previewWidth = 0;
     int previewHeight = 0;
+    long previewUsage = 0;
     int aeFpsMin = 0;
     int aeFpsMax = 0;
     boolean enableZsl = false;
