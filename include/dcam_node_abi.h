@@ -371,6 +371,8 @@ typedef struct DcamNodeApi {
     DcamStatus (*on_request_state_result)(
             DcamNodeHandle handle, const DcamRequestStateResult* result);
     void (*destroy)(DcamNodeHandle handle);
+    DcamStatus (*get_session_config)(DcamNodeHandle handle, char* out_json,
+                                     uint32_t out_capacity);
 } DcamNodeApi;
 
 typedef DcamStatus (*DcamNodeGetApiFn)(uint32_t requested_abi_major,
